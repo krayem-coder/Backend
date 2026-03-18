@@ -54,16 +54,19 @@
 // app.listen(PORT, () => {
 //   console.log(`Server running on http://localhost:${PORT}`);
 // });
+require("dotenv").config();
 const express = require("express");
 const userRoutes = require("./routes/user.routes");
 const tableRoutes = require("./routes/table.routes");
 const mongoose = require("mongoose");
+const reservationRoutes = require("./routes/reser.routes");  
 
 const app = express();
 
 app.use(express.json());
 app.use("/api/users", userRoutes);
 app.use("/api/tables", tableRoutes);
+app.use("/api/reservations", reservationRoutes)   ;
 
 // MongoDB connection
 mongoose
